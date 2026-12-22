@@ -40,6 +40,17 @@
 </head>
 
 <body class="index-page">
+  <script>
+    /* Aplica el tema guardado antes de pintar, para evitar el parpadeo */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.body.classList.add('dark-mode');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Theme Toggle Button -->
   <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
@@ -397,7 +408,7 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+        <div class="isotope-layout" data-default-filter="*" data-layout="fitRows" data-sort="original-order">
 
           <div class="row">
             <div class="col-lg-3 filter-sidebar">
@@ -489,7 +500,7 @@
                 <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-cloud">
                   <div class="portfolio-card">
                     <div class="portfolio-wrap">
-                      <img src="assets/img/portfolio/portfolio-5.png" class="img-fluid" alt="AWS Academy Cloud Foundations" loading="lazy">
+                      <img src="assets/img/portfolio/portfolio-5.png" class="img-fluid fit-contain" alt="AWS Academy Cloud Foundations" loading="lazy">
                       <div class="portfolio-info">
                         <div class="content">
                           <span class="category">Certificación</span>

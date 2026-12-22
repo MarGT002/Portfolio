@@ -41,3 +41,21 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
 });
+
+/* Iguala la altura de las tarjetas del portafolio para que las filas queden parejas */
+(function () {
+  function igualar() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.portfolio-card'));
+    if (!cards.length) return;
+    cards.forEach(function (c) { c.style.minHeight = ''; });
+    if (window.innerWidth < 768) { window.dispatchEvent(new Event('resize-isotope')); return; }
+    var max = 0;
+    cards.forEach(function (c) { max = Math.max(max, c.offsetHeight); });
+    cards.forEach(function (c) { c.style.minHeight = max + 'px'; });
+    var cont = document.querySelector('.isotope-container');
+    if (window.Isotope && cont && Isotope.data(cont)) { Isotope.data(cont).layout(); }
+  }
+  window.addEventListener('load', function () { setTimeout(igualar, 300); });
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(igualar, 200); });
+})();
